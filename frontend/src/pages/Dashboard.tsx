@@ -6,6 +6,7 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import type { Task } from '../types'
+import GoalPlanner from '../components/GoalPlanner'
 
 type Props = {
   tasks: Task[]
@@ -139,7 +140,7 @@ export default function Dashboard({
         </div>
 
       </div>
-
+      <GoalPlanner />
       {/* MAIN CONTENT */}
       <div className="dashboard-grid">
 
