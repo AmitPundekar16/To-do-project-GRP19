@@ -143,3 +143,52 @@ See [API documentation](docs/API_DOCUMENTATION.md) for implemented endpoints and
 cd frontend
 npm.cmd run build
 ```
+
+## AI Progress Tracker
+
+The **AI Progress Tracker** lets you select a task, describe your current progress, and get an AI-generated report with:
+- Completed work
+- Remaining work
+- Estimated completion percentage
+- Current task status
+- Progress feedback
+- Suggested next focus
+
+You can choose **Gemini**, **Grok**, or **Both** (side-by-side comparison with real response times).
+
+### Setup
+
+Add both keys to `backend/.env`:
+
+```
+GEMINI_API_KEY=<your_gemini_key>     # from https://aistudio.google.com/apikey
+GROK_API_KEY=<your_grok_key>         # from https://console.x.ai
+```
+
+Both keys are optional — the feature works with either or both. The backend never exposes keys to the frontend.
+
+### Running the app
+
+```powershell
+# Terminal 1 — Backend
+cd backend
+python -m uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 — Frontend
+cd frontend
+npm run dev
+```
+
+### Testing the AI Progress Tracker
+
+1. Log in → click **AI Progress Tracker** in the sidebar.
+2. Select a task from the dropdown.
+3. Type your progress update (e.g. "Login page done, backend integration pending").
+4. Choose **Gemini**, **Grok**, or **Both (compare)**.
+5. Click **Check Progress** and wait for the report.
+
+### Comparing both APIs
+
+- Select **Both (compare)** to send the exact same input to both APIs simultaneously.
+- Each report card shows the actual response time measured on the server.
+- Evaluate **accuracy** (does the report match what you wrote?) and **clarity** (is it well organised?) yourself — the app does not auto-score.

@@ -48,6 +48,85 @@ type ApiTask = {
 type TaskInput = Omit<Task, 'id'>
 export type AiAction = 'task_breakdown' | 'daily_plan' | 'task_suggestions'
 
+export type ProviderResult = {
+  report: string
+  response_time_seconds: number
+}
+
+export type ProgressComparison = {
+  previous_percentage: number | null
+  current_percentage: number
+  percentage_delta: number | null
+  work_completed_since_previous: string
+  improvements_noticed: string
+  remaining_work: string
+}
+
+export type StructuredProgressReport = {
+  progress_summary: string
+  progress_evaluation: 'On Track' | 'Needs Improvement' | 'Falling Behind'
+  strengths: string[]
+  areas_for_improvement: string[]
+  personalized_suggestions: string[]
+  recommended_next_steps: string[]
+  estimated_completion_time: string
+  challenge_solutions: string[]
+  comparison: ProgressComparison | null
+}
+
+export type ProgressCheckResponse = {
+  log_id: number
+  task_title: string
+  task_description: string | null
+  provider: 'gemini' | 'grok' | 'both'
+  progress_percentage: number
+  previous_percentage: number | null
+  challenges: string | null
+  gemini?: ProviderResult
+  grok?: ProviderResult
+  structured_report?: StructuredProgressReport | null
+  created_at: string
+}
+
+export type MilestoneItem = {
+  id: number
+  task_id: number
+  title: string
+  is_completed: boolean
+  created_at: string
+}
+
+export type MilestoneStats = {
+  total: number
+  completed: number
+  remaining: number
+  percentage: number
+}
+
+export type ProgressHistoryItem = {
+  id: number
+  progress_percentage: number
+  previous_percentage: number | null
+  progress_update: string
+  challenges: string | null
+  provider: string
+  gemini_report: string | null
+  gemini_time_seconds: number | null
+  grok_report: string | null
+  grok_time_seconds: number | null
+  structured_report: StructuredProgressReport | null
+  created_at: string
+}
+
+export type TaskProgressDetails = {
+  task_id: number
+  latest_percentage: number
+  previous_percentage: number | null
+  history: ProgressHistoryItem[]
+  milestones: MilestoneItem[]
+  milestone_stats: MilestoneStats
+}
+
 const priorities: Record<ApiTask['priority'], Priority> = {
   low: 'Low',
   medium: 'Medium',
@@ -192,4 +271,44 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(input),
     }),
+
+  checkProgress: (input: {
+    task_id: number
+    progress_update: string
+    provider: 'gemini' | 'grok' | 'both'
+    progress_percentage?: number
+    challenges?: string
+  }) =>
+    request<ProgressCheckResponse>('/progress-checker/check', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  getTaskProgressDetails: (taskId: number) =>
+    request<TaskProgressDetails>(`/progress-checker/tasks/${taskId}/details`),
+
+  updateTaskPercentage: (taskId: number, progress_percentage: number) =>
+    request<{ task_id: number; latest_percentage: number; previous_percentage: number | null }>(
+      `/progress-checker/tasks/${taskId}/progress`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ progress_percentage }),
+      },
+    ),
+
+  createMilestone: (taskId: number, title: string) =>
+    request<MilestoneItem>(`/progress-checker/tasks/${taskId}/milestones`, {
+      method: 'POST',
+      body: JSON.stringify({ title }),
+    }),
+
+  toggleMilestone: (milestoneId: number, is_completed: boolean) =>
+    request<MilestoneItem>(`/progress-checker/milestones/${milestoneId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ is_completed }),
+    }),
+
+  deleteMilestone: async (milestoneId: number) => {
+    await send(`/progress-checker/milestones/${milestoneId}`, { method: 'DELETE' })
+  },
 }

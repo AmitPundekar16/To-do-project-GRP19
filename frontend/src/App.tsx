@@ -6,6 +6,7 @@ import TaskList from './pages/TaskList'
 import ReportsPage from './pages/ReportsPage'
 import CalendarPage from './pages/CalendarPage'
 import AiAssistantPage from './pages/AiAssistantPage'
+import ProgressCheckerPage from './pages/ProgressCheckerPage'
 import Sidebar from './components/Sidebar'
 import TaskModal from './components/TaskModal'
 import AdminPage from './pages/AdminPage'
@@ -206,6 +207,8 @@ function App() {
           <CalendarPage tasks={tasks} />
         ) : page === 'assistant' ? (
           <AiAssistantPage tasks={tasks} onNotify={setNotification} />
+        ) : page === 'progress-checker' ? (
+          <ProgressCheckerPage tasks={tasks} onNotify={setNotification} />
         ) : (
           <Dashboard tasks={tasks} onAdd={() => { setEditing(null); setModalOpen(true) }} onTasks={() => setPage('tasks')} onToggle={toggleTask} />
         )}
