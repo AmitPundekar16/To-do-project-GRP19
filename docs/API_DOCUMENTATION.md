@@ -116,28 +116,20 @@ Admin endpoints require a bearer token for a user with the `admin` role.
 
 Promote an existing user locally by running `python make_admin.py <email>` from the `backend` directory.
 
-## AI assistant
+## AI task suggestions
 
-`POST /api/ai/assistant` requires a bearer token and a backend `GEMINI_API_KEY`.
-The key is sent to Google from the backend and is not exposed to the browser.
-The assistant sends only the information needed for the selected action:
-
-| Action | Required fields | Information sent to Gemini |
-|---|---|---|
-| `task_breakdown` | `task_id` | The current user's selected task title and description |
-| `daily_plan` | none | Up to 30 of the current user's pending task titles, priorities, and due dates |
-| `task_suggestions` | `goal` (up to 1000 characters) | The entered goal |
-
-Example request:
+`POST /api/ai/assistant` requires a bearer token. It accepts a goal (up to 1000 characters) and the model provider to use. Only the submitted goal is sent to the selected provider.
 
 ```json
 {
-  "action": "task_breakdown",
-  "task_id": 12
+  "goal": "Prepare for my biology exam",
+  "provider": "gemini"
 }
 ```
 
-The response contains the action and generated text. AI responses are suggestions only and are not saved as tasks automatically. If Gemini is not configured, the endpoint returns `503 Service Unavailable`.
+Set `provider` to `gemini` or `groq`. The response contains the selected provider and model, generated suggestions, and provider response time in milliseconds. Suggestions are not saved as tasks automatically.
+
+Configure `GEMINI_API_KEY` and `GROQ_API_KEY` on the backend to enable the corresponding choice. Optional `GEMINI_MODEL` and `GROQ_MODEL` values select the model names; defaults are `gemini-3.5-flash-lite` and `openai/gpt-oss-120b`. The Groq integration uses GroqCloud's Chat Completions API and does not request search or other tools. If the selected provider is not configured, the endpoint returns `503 Service Unavailable`.
 
 ## Common errors
 

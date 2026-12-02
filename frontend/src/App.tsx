@@ -209,6 +209,7 @@ function App() {
           <AiAssistantPage tasks={tasks} onNotify={setNotification} />
         ) : page === 'progress-checker' ? (
           <ProgressCheckerPage tasks={tasks} onNotify={setNotification} />
+          <AiAssistantPage onNotify={setNotification} />
         ) : (
           <Dashboard tasks={tasks} onAdd={() => { setEditing(null); setModalOpen(true) }} onTasks={() => setPage('tasks')} onToggle={toggleTask} />
         )}

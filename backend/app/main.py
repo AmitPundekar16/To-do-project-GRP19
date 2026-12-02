@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
 from app import models  # imports User and Task so their tables get created
 from app.routes import auth, tasks, admin, ai, progress_checker
+from app.routes import auth, tasks, admin, ai, goal_planner
 
 Base.metadata.create_all(bind=engine)
 
@@ -35,6 +36,7 @@ app.include_router(tasks.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
 app.include_router(ai.router, prefix="/api")
 app.include_router(progress_checker.router, prefix="/api")
+app.include_router(goal_planner.router, prefix="/api")
 
 # Also register without /api prefix for convenience and Swagger OAuth2 redirects
 app.include_router(auth.router)
@@ -42,6 +44,7 @@ app.include_router(tasks.router)
 app.include_router(admin.router)
 app.include_router(ai.router)
 app.include_router(progress_checker.router)
+app.include_router(goal_planner.router)
 
 @app.get("/")
 def root():

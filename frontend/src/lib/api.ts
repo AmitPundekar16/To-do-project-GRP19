@@ -36,6 +36,15 @@ export type AdminStats = {
   pending_tasks: number
 }
 
+export type AiProvider = 'gemini' | 'groq'
+
+export type AiAssistantResponse = {
+  provider: AiProvider
+  model: string
+  result: string
+  elapsed_ms: number
+}
+
 type ApiTask = {
   id: number
   title: string
@@ -46,7 +55,6 @@ type ApiTask = {
 }
 
 type TaskInput = Omit<Task, 'id'>
-export type AiAction = 'task_breakdown' | 'daily_plan' | 'task_suggestions'
 
 export type ProviderResult = {
   report: string
@@ -266,8 +274,8 @@ export const api = {
     await send(`/tasks/${id}`, { method: 'DELETE' })
   },
 
-  aiAssistant: (input: { action: AiAction; task_id?: number; goal?: string }) =>
-    request<{ action: AiAction; result: string }>('/ai/assistant', {
+  aiAssistant: (input: { goal: string; provider: AiProvider }) =>
+    request<AiAssistantResponse>('/ai/assistant', {
       method: 'POST',
       body: JSON.stringify(input),
     }),
