@@ -1,0 +1,598 @@
+/* =========================================================
+   TASKLY WARM THEME
+   Warm cream, terracotta, peach, caramel and amber
+   ========================================================= */
+
+:root {
+  --warm-cream: #FFF8EF;
+  --warm-background: #FAF0E4;
+  --warm-peach: #F4DFCF;
+  --warm-light-peach: #FBE9DD;
+  --warm-terracotta: #C76D4A;
+  --warm-terracotta-dark: #A95236;
+  --warm-amber: #E8AC45;
+  --warm-caramel: #C38A56;
+  --warm-brown: #78513C;
+  --warm-dark: #453329;
+  --warm-text: #4B382E;
+  --warm-muted: #987D6A;
+  --warm-border: #E8D3BF;
+  --warm-white: #FFFCF8;
+  --warm-green: #7A8B58;
+}
+
+/* ---------- GLOBAL ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--warm-background) !important;
+  color: var(--warm-text) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.app-shell {
+  background: var(--warm-background) !important;
+}
+
+.main-area {
+  background: var(--warm-background) !important;
+}
+
+.screen {
+  background: var(--warm-background) !important;
+  color: var(--warm-text) !important;
+}
+
+h1, h2, h3, h4 {
+  color: var(--warm-dark) !important;
+}
+
+p {
+  color: var(--warm-muted);
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+  background: var(--warm-cream) !important;
+  border-right: 1px solid var(--warm-border) !important;
+}
+
+.brand {
+  color: var(--warm-terracotta-dark) !important;
+  font-weight: 800 !important;
+}
+
+.brand-icon,
+.logo-check {
+  background: var(--warm-terracotta) !important;
+  color: white !important;
+}
+
+.brand-dot {
+  color: var(--warm-amber) !important;
+}
+
+.nav-label {
+  color: var(--warm-caramel) !important;
+}
+
+.nav-item {
+  color: var(--warm-brown) !important;
+  background: transparent !important;
+  border-radius: 12px !important;
+}
+
+.nav-item:hover {
+  background: var(--warm-light-peach) !important;
+  color: var(--warm-terracotta-dark) !important;
+}
+
+.nav-item.active {
+  background: var(--warm-peach) !important;
+  color: var(--warm-terracotta-dark) !important;
+  font-weight: 700 !important;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid var(--warm-border) !important;
+}
+
+.profile {
+  color: var(--warm-dark) !important;
+}
+
+.avatar {
+  background: var(--warm-amber) !important;
+  color: var(--warm-dark) !important;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+
+.login-screen {
+  background: var(--warm-background) !important;
+}
+
+.hero-image {
+  background: var(--warm-peach) !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+
+.login-overlay-card {
+  background: rgba(255, 248, 239, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 14px 40px rgba(120, 81, 60, 0.15) !important;
+  backdrop-filter: blur(12px);
+}
+
+.login-overlay-card h1 {
+  color: var(--warm-terracotta-dark) !important;
+}
+
+.login-overlay-card p {
+  color: var(--warm-brown) !important;
+}
+
+.eyebrow {
+  color: var(--warm-terracotta) !important;
+  letter-spacing: 2px !important;
+}
+
+/* Floating logo sticker */
+
+.sticker-logo {
+  background: rgba(255, 252, 248, 0.90) !important;
+  color: var(--warm-terracotta-dark) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 25px rgba(78, 45, 29, 0.18) !important;
+  backdrop-filter: blur(12px);
+}
+
+.sticker-logo:hover {
+  transform: translateY(-3px);
+}
+
+/* Floating Sign In sticker */
+
+.sticker-button.sign-in {
+  background: rgba(255, 252, 248, 0.90) !important;
+  color: var(--warm-terracotta-dark) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(78, 45, 29, 0.15) !important;
+  backdrop-filter: blur(12px);
+}
+
+.sticker-button.sign-in:hover {
+  background: var(--warm-white) !important;
+  transform: translateY(-3px);
+}
+
+/* Floating Sign Up sticker */
+
+.sticker-button.sign-up {
+  background: var(--warm-amber) !important;
+  color: var(--warm-dark) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 24px rgba(120, 81, 60, 0.22) !important;
+}
+
+.sticker-button.sign-up:hover {
+  background: #F1BF65 !important;
+  transform: translateY(-3px);
+}
+
+/* ---------- AUTH MODAL ---------- */
+
+.auth-panel {
+  background: rgba(65, 43, 30, 0.48) !important;
+}
+
+.auth-box {
+  background: var(--warm-white) !important;
+  border: 1px solid var(--warm-border) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 25px 80px rgba(71, 43, 26, 0.25) !important;
+}
+
+.auth-box h2 {
+  color: var(--warm-dark) !important;
+}
+
+.auth-box p {
+  color: var(--warm-muted) !important;
+}
+
+.close-auth {
+  background: var(--warm-peach) !important;
+  color: var(--warm-brown) !important;
+}
+
+.close-auth:hover {
+  background: #EBCBB4 !important;
+}
+
+.auth-brand {
+  color: var(--warm-terracotta-dark) !important;
+}
+
+/* ---------- INPUTS ---------- */
+
+input,
+textarea,
+select {
+  background: var(--warm-white) !important;
+  color: var(--warm-dark) !important;
+  border: 1px solid var(--warm-border) !important;
+  border-radius: 12px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #B49A85 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--warm-terracotta) !important;
+  box-shadow: 0 0 0 3px rgba(199, 109, 74, 0.13) !important;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.primary-btn {
+  background: var(--warm-terracotta) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 14px rgba(167, 83, 52, 0.18) !important;
+}
+
+.primary-btn:hover {
+  background: var(--warm-terracotta-dark) !important;
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: var(--warm-peach) !important;
+  color: var(--warm-brown) !important;
+  border: 1px solid var(--warm-border) !important;
+}
+
+.secondary-btn:hover {
+  background: #EED2BC !important;
+}
+
+.text-btn {
+  color: var(--warm-terracotta) !important;
+}
+
+/* ---------- DASHBOARD ---------- */
+
+.page-header {
+  color: var(--warm-dark) !important;
+}
+
+.stat-card {
+  background: var(--warm-white) !important;
+  border: 1px solid var(--warm-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 5px 18px rgba(120, 81, 60, 0.06) !important;
+}
+
+.stat-card.total {
+  background: #FBE8D9 !important;
+}
+
+.stat-card.pending {
+  background: #FFF0D4 !important;
+}
+
+.stat-card.done {
+  background: #F3E4D4 !important;
+}
+
+.stat-card.today {
+  background: #F8E0D5 !important;
+}
+
+.stat-card p {
+  color: var(--warm-brown) !important;
+}
+
+.stat-card strong {
+  color: var(--warm-dark) !important;
+}
+
+.stat-icon {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: var(--warm-terracotta) !important;
+}
+
+/* ---------- CONTENT PANELS ---------- */
+
+.panel {
+  background: var(--warm-white) !important;
+  border: 1px solid var(--warm-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 5px 18px rgba(120, 81, 60, 0.06) !important;
+}
+
+.panel-heading h2 {
+  color: var(--warm-dark) !important;
+}
+
+.progress-ring {
+  background: conic-gradient(
+    var(--warm-terracotta) 0 68%,
+    var(--warm-peach) 68% 100%
+  ) !important;
+}
+
+.progress-ring > div {
+  background: var(--warm-white) !important;
+}
+
+.progress-ring strong {
+  color: var(--warm-terracotta-dark) !important;
+}
+
+.center-muted {
+  color: var(--warm-muted) !important;
+}
+
+/* ---------- TASK ROWS ---------- */
+
+.task-mini,
+.task-row {
+  border-bottom: 1px solid var(--warm-border) !important;
+}
+
+.task-mini b,
+.task-row b {
+  color: var(--warm-dark) !important;
+}
+
+.task-mini small,
+.task-row small {
+  color: var(--warm-muted) !important;
+}
+
+.task-check {
+  border: 2px solid var(--warm-caramel) !important;
+  background: var(--warm-white) !important;
+}
+
+.task-check:hover {
+  background: var(--warm-peach) !important;
+}
+
+.task-check.checked {
+  background: var(--warm-terracotta) !important;
+  color: white !important;
+  border-color: var(--warm-terracotta) !important;
+}
+
+/* ---------- PRIORITY BADGES ---------- */
+
+.priority {
+  border-radius: 50px !important;
+  font-weight: 700 !important;
+}
+
+.priority.high {
+  background: #F7D8CA !important;
+  color: #A44C32 !important;
+}
+
+.priority.medium {
+  background: #FBE8B9 !important;
+  color: #986A1C !important;
+}
+
+.priority.low {
+  background: #E8E4D5 !important;
+  color: #6F7550 !important;
+}
+
+/* ---------- STATUS BADGES ---------- */
+
+.status {
+  border-radius: 50px !important;
+  font-weight: 700 !important;
+}
+
+.pending-status {
+  background: #FBE8C5 !important;
+  color: #996A20 !important;
+}
+
+.completed-status {
+  background: #E5E9D9 !important;
+  color: #687746 !important;
+}
+
+/* ---------- TASK LIST TOOLS ---------- */
+
+.task-tools {
+  background: var(--warm-light-peach) !important;
+  border-radius: 14px !important;
+}
+
+.list-head {
+  color: var(--warm-caramel) !important;
+  border-bottom: 1px solid var(--warm-border) !important;
+}
+
+.row-actions button {
+  background: var(--warm-peach) !important;
+  color: var(--warm-terracotta-dark) !important;
+  border-radius: 8px !important;
+}
+
+.row-actions button:hover {
+  background: #EBCBB4 !important;
+}
+
+/* ---------- FORM ---------- */
+
+.form-panel {
+  background: var(--warm-white) !important;
+}
+
+.form-panel label {
+  color: var(--warm-brown) !important;
+}
+
+/* ---------- HOVER ---------- */
+
+.stat-card,
+.panel,
+.nav-item,
+.primary-btn,
+.secondary-btn,
+.sticker-button {
+  transition: all 0.22s ease !important;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 768px) {
+  .login-overlay-card {
+    background: rgba(255, 248, 239, 0.92) !important;
+  }
+
+  .sticker-logo {
+    border-radius: 14px !important;
+  }
+
+  .panel,
+  .stat-card {
+    border-radius: 16px !important;
+  }
+}
+
+/* =========================================
+   TASKLY: LOGIN-FIRST SCREEN FIX
+   ========================================= */
+
+/* Hide sidebar until the user proceeds */
+.app-shell.logged-out .sidebar {
+  display: none !important;
+}
+
+/* Let the login page use the full screen */
+.app-shell.logged-out .main-area {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Login screen is the first screen */
+.login-screen {
+  display: none;
+}
+
+.login-screen.active-screen {
+  display: block !important;
+}
+
+/* Keep all other screens hidden unless selected */
+.dashboard-screen,
+.add-screen,
+.tasks-screen {
+  display: none;
+}
+
+.dashboard-screen.active-screen,
+.add-screen.active-screen,
+.tasks-screen.active-screen {
+  display: block !important;
+}
+
+/* Login landing page */
+.app-shell.logged-out .login-screen {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Keep authentication panel closed at first */
+.app-shell.logged-out #auth-panel {
+  display: none;
+}
+
+.app-shell.logged-out #auth-panel.open {
+  display: flex !important;
+}
+
+/* Make sure login image area fills the page */
+.app-shell.logged-out .hero-image {
+  min-height: 100vh;
+}
+
+/* Login-first layout fix ends here */
+
+/* ===== LOGIN FIRST: FINAL FIX ===== */
+.app-shell.logged-out {
+  display: flex !important;
+  min-height: 100vh;
+}
+
+.app-shell.logged-out .sidebar {
+  display: none !important;
+}
+
+.app-shell.logged-out .main-area {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.login-screen {
+  display: none !important;
+}
+
+.login-screen.active-screen {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 100 !important;
+}
+
+.app-shell.logged-out .hero-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+}
+
+.dashboard-screen,
+.add-screen,
+.tasks-screen {
+  display: none !important;
+}
+
+.dashboard-screen.active-screen,
+.add-screen.active-screen,
+.tasks-screen.active-screen {
+  display: block !important;
+}
+
+.app-shell.logged-out #auth-panel {
+  display: none !important;
+}
+
+.app-shell.logged-out #auth-panel.open {
+  display: grid !important;
+}
