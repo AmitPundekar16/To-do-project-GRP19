@@ -111,7 +111,12 @@ export default function AiBreakdown({ tasks, onSaveAsTask, onUpdateTask }: Props
     ].filter(Boolean).join('\n\n')
 
     try {
-      setSteps(await api.getBreakdown(title.trim(), provider, numSteps, context, dueDate))
+      const result = await api.getBreakdown(title.trim(), provider, numSteps, context, dueDate)
+      if (!result.trim()) {
+        setError('AI returned an empty response. Please try again.')
+      } else {
+        setSteps(result)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not fetch steps.')
     } finally {

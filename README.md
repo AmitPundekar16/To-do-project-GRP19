@@ -10,7 +10,7 @@ Taskly is a full-stack task manager. Users can register, sign in, and manage the
 - View task counts and completion progress on the dashboard.
 - Track overdue tasks, get in-app notifications, and use dark mode.
 - Review progress reports, task calendars, and priority/status charts.
-- Use the AI assistant to break down tasks, plan a day, or suggest tasks.
+- Use **AI Task Breakdown** (Groq or Gemini) to turn a task into actionable steps, with optional clarifying questions, PDF/text upload, and voice input.
 - Keep each user's tasks scoped to their account.
 - Admin dashboard for workspace users, tasks, and statistics.
 
@@ -66,13 +66,12 @@ In PowerShell:
 cd backend
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
 The backend connects to the configured MySQL database. Ensure MySQL is running, `backend/.env` is configured, and the `tododb` database has been created before starting the backend. Open `http://localhost:8000/docs` for the interactive API reference.
 
-The Gemini key is optional for the rest of the app, but required to use the AI assistant. Set it in the backend terminal before starting Uvicorn; it is never sent to the frontend. AI requests send the selected task's title/description, the current user's pending task titles/priorities/due dates, or the goal text you enter to Google's Gemini API. Do not include sensitive information in those task fields or goals.
+`GROQ_KEY` and `GEMINI_KEY` in `backend/.env` are optional for the rest of the app, but required for the **AI Task Breakdown** feature (depending on which provider you select). Keys stay on the backend and are never sent to the frontend. AI requests send the task title, due date, clarifying answers, notes, or uploaded file text to the selected AI provider (Groq or Google Gemini), so avoid including sensitive information.
 
 ### Frontend
 
@@ -119,11 +118,13 @@ See [database/README.md](database/README.md) for detailed database setup steps.
 
 ### Backend Configuration
 
-The backend reads `DATABASE_URL`, `SECRET_KEY`, and `ACCESS_TOKEN_EXPIRE_MINUTES` from `backend/.env` (via `python-dotenv`) or the process environment:
+The backend reads `DATABASE_URL`, `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `GROQ_KEY`, and `GEMINI_KEY` from `backend/.env` (via `python-dotenv`) or the process environment:
 
 - `DATABASE_URL` – MySQL database connection URL
 - `SECRET_KEY` – Secret key used for authentication
 - `ACCESS_TOKEN_EXPIRE_MINUTES` – Token expiration time
+- `GROQ_KEY` – Groq API key for AI Task Breakdown
+- `GEMINI_KEY` – Google Gemini API key for AI Task Breakdown
 
 Copy `backend/.env.example` to `backend/.env` and update your MySQL credentials, or set it in PowerShell:
 

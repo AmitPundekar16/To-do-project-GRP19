@@ -9,3 +9,6 @@ pydantic[email]
 pymysql
 cryptography
 python-dotenv
+openai
+google-genai
+pypdf

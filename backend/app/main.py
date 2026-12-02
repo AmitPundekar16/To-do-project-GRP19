@@ -33,13 +33,12 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api")
 app.include_router(tasks.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
-app.include_router(ai.router, prefix="/api")
+app.include_router(ai.router)
 
 # Also register without /api prefix for convenience and Swagger OAuth2 redirects
 app.include_router(auth.router)
 app.include_router(tasks.router)
 app.include_router(admin.router)
-app.include_router(ai.router)
 
 @app.get("/")
 def root():

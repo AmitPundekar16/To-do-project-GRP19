@@ -5,7 +5,7 @@ import Dashboard from './pages/Dashboard'
 import TaskList from './pages/TaskList'
 import ReportsPage from './pages/ReportsPage'
 import CalendarPage from './pages/CalendarPage'
-import AiAssistantPage from './pages/AiAssistantPage'
+import AiBreakdown from './pages/AiBreakdown'
 import Sidebar from './components/Sidebar'
 import TaskModal from './components/TaskModal'
 import AdminPage from './pages/AdminPage'
@@ -205,7 +205,23 @@ function App() {
         ) : page === 'calendar' ? (
           <CalendarPage tasks={tasks} />
         ) : page === 'assistant' ? (
-          <AiAssistantPage tasks={tasks} onNotify={setNotification} />
+          <AiBreakdown
+            tasks={tasks}
+            onSaveAsTask={async (title, description, dueDate) => {
+              const created = await api.createTask({
+                title,
+                description,
+                dueDate,
+                priority: 'Medium',
+                status: 'Pending',
+              })
+              setTasks(prev => [created, ...prev])
+            }}
+            onUpdateTask={async (task, description) => {
+              const updated = await api.updateTask(task.id, { ...task, description })
+              setTasks(prev => prev.map(t => t.id === updated.id ? updated : t))
+            }}
+          />
         ) : (
           <Dashboard tasks={tasks} onAdd={() => { setEditing(null); setModalOpen(true) }} onTasks={() => setPage('tasks')} onToggle={toggleTask} />
         )}

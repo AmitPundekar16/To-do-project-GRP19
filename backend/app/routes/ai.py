@@ -2,6 +2,7 @@ import io
 import json
 import os
 import re
+import time
 from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
@@ -32,18 +33,27 @@ class TaskInput(BaseModel):
 
 def _call_ai(provider: Literal["groq", "gemini"], system_prompt: str, user_prompt: str) -> str:
     if provider == "gemini":
-        key = os.getenv("GEMINI_KEY")
+        key = os.getenv("GEMINI_KEY") or os.getenv("GEMINI_API_KEY")
         if not key:
             raise HTTPException(status_code=500, detail="GEMINI_KEY missing in .env")
-        try:
-            client = genai.Client(api_key=key)
-            res = client.models.generate_content(
-                model="gemini-4-hydrogen",
-                contents=f"{system_prompt}\n\n{user_prompt}",
-            )
-            return res.text or ""
-        except Exception as e:
-            raise HTTPException(status_code=502, detail=f"Gemini error: {e}")
+        model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+        client = genai.Client(api_key=key)
+        last_error: Optional[Exception] = None
+        for attempt in range(3):
+            try:
+                res = client.models.generate_content(
+                    model=model,
+                    contents=f"{system_prompt}\n\n{user_prompt}",
+                )
+                text = (res.text or "").strip()
+                if text:
+                    return text
+                last_error = ValueError("Gemini returned an empty response")
+            except Exception as e:
+                last_error = e
+            if attempt < 2:
+                time.sleep(0.6 * (attempt + 1))
+        raise HTTPException(status_code=502, detail=f"Gemini error: {last_error}")
 
     key = os.getenv("GROQ_KEY")
     if not key:
@@ -140,10 +150,7 @@ async def extract_text(file: UploadFile = File(...)):
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Could not read PDF: {e}")
     else:
-        try:
-            text = content.decode("utf-8", errors="replace").strip()
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Could not read file: {e}")
+        text = content.decode("utf-8", errors="replace").strip()
 
     if not text:
         raise HTTPException(status_code=400, detail="No readable text found in the uploaded file.")
