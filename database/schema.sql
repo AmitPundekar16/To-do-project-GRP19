@@ -102,3 +102,43 @@ CREATE INDEX ix_tasks_id ON tasks (id);
 
 -- Index to speed up "fetch all tasks for user X" queries (most common query)
 CREATE INDEX ix_tasks_user_id ON tasks (user_id);
+
+
+-- ---------------------------------------------------------------------------
+-- Table: task_progress_logs
+-- Stores AI Progress Tracker check-ins, percentages, challenges, and reports.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS task_progress_logs (
+    id                      INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    task_id                 INT          NOT NULL,
+    user_id                 INT          NOT NULL,
+    progress_percentage     INT          NOT NULL DEFAULT 0,
+    previous_percentage     INT          NULL,
+    progress_update         TEXT         NOT NULL,
+    challenges              TEXT         NULL,
+    provider                VARCHAR(20)  NOT NULL,
+    gemini_report           TEXT         NULL,
+    gemini_time_seconds     FLOAT        NULL,
+    grok_report             TEXT         NULL,
+    grok_time_seconds       FLOAT        NULL,
+    structured_report_json  TEXT         NULL,
+    created_at              DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_progress_task FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+    CONSTRAINT fk_progress_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ---------------------------------------------------------------------------
+-- Table: task_milestones
+-- Stores smaller milestones / subtasks per task for milestone progress.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS task_milestones (
+    id            INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    task_id       INT          NOT NULL,
+    user_id       INT          NOT NULL,
+    title         VARCHAR(200) NOT NULL,
+    is_completed  BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_milestone_task FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+    CONSTRAINT fk_milestone_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

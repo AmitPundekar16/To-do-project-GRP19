@@ -7,6 +7,7 @@ export type AppPage =
   | 'reports'
   | 'calendar'
   | 'assistant'
+  | 'progress-checker'
   | 'admin-dashboard'
   | 'admin-users'
   | 'admin-tasks'

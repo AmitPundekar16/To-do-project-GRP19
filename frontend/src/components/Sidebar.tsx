@@ -8,6 +8,7 @@ import {
   Moon,
   Sparkles,
   Sun,
+  TrendingUp,
   Users,
 } from 'lucide-react'
 import type { AppPage, UserRole } from '../types'
@@ -112,6 +113,13 @@ export default function Sidebar({
         >
           <Sparkles size={19} />
           Suggest tasks
+        </button>
+        <button
+          className={`nav-item ${page === 'progress-checker' ? 'active' : ''}`}
+          onClick={() => { onNavigate('progress-checker'); onClose() }}
+        >
+          <TrendingUp size={19} />
+          AI Progress Tracker
         </button>
       </nav>
 
