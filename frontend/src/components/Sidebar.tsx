@@ -111,7 +111,7 @@ export default function Sidebar({
           onClick={() => { onNavigate('assistant'); onClose() }}
         >
           <Sparkles size={19} />
-          AI assistant
+          Suggest tasks
         </button>
       </nav>
 

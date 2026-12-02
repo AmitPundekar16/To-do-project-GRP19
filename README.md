@@ -10,7 +10,7 @@ Taskly is a full-stack task manager. Users can register, sign in, and manage the
 - View task counts and completion progress on the dashboard.
 - Track overdue tasks, get in-app notifications, and use dark mode.
 - Review progress reports, task calendars, and priority/status charts.
-- Use the AI assistant to break down tasks, plan a day, or suggest tasks.
+- Generate 3 to 5 actionable task suggestions for a goal using Gemini or Groq.
 - Keep each user's tasks scoped to their account.
 - Admin dashboard for workspace users, tasks, and statistics.
 
@@ -72,7 +72,7 @@ $env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 
 The backend connects to the configured MySQL database. Ensure MySQL is running, `backend/.env` is configured, and the `tododb` database has been created before starting the backend. Open `http://localhost:8000/docs` for the interactive API reference.
 
-The Gemini key is optional for the rest of the app, but required to use the AI assistant. Set it in the backend terminal before starting Uvicorn; it is never sent to the frontend. AI requests send the selected task's title/description, the current user's pending task titles/priorities/due dates, or the goal text you enter to Google's Gemini API. Do not include sensitive information in those task fields or goals.
+AI task suggestions are optional. Set `GEMINI_API_KEY` or `GROQ_API_KEY` in `backend/.env` or the backend environment, then choose the configured provider in the AI page. Optional `GEMINI_MODEL` and `GROQ_MODEL` variables select model names; Groq defaults to `openai/gpt-oss-120b`. Only the goal text is sent to the selected provider; suggestions are not saved as tasks automatically. The response displays provider response time.
 
 ### Frontend
 
