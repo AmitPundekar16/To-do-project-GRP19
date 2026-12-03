@@ -55,7 +55,6 @@ type ApiTask = {
 }
 
 type TaskInput = Omit<Task, 'id'>
-
 export type ProviderResult = {
   report: string
   response_time_seconds: number
@@ -147,10 +146,11 @@ function getToken() {
 
 async function send(path: string, options: RequestInit = {}) {
   const token = getToken()
+  const isFormData = options.body instanceof FormData
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      ...(!isFormData ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {}),
     },
@@ -318,5 +318,30 @@ export const api = {
 
   deleteMilestone: async (milestoneId: number) => {
     await send(`/progress-checker/milestones/${milestoneId}`, { method: 'DELETE' })
+  },
+
+  async extractFileText(file: File): Promise<{ filename: string; text: string }> {
+    const form = new FormData()
+    form.append('file', file)
+    return request<{ filename: string; text: string }>('/ai/extract-text', {
+      method: 'POST',
+      body: form,
+    })
+  },
+
+  async getClarifyQuestions(title: string, provider: 'groq' | 'gemini' = 'groq', dueDate = '') {
+    const data = await request<{ questions: { question: string; options: string[] }[] }>('/ai/clarify', {
+      method: 'POST',
+      body: JSON.stringify({ title, provider, due_date: dueDate }),
+    })
+    return data.questions
+  },
+
+  async getBreakdown(title: string, provider: 'groq' | 'gemini' = 'groq', steps: number | null = null, context = '', dueDate = ''): Promise<string> {
+    const data = await request<{ steps: string }>('/ai/breakdown', {
+      method: 'POST',
+      body: JSON.stringify({ title, provider, steps, context, due_date: dueDate }),
+    })
+    return data.steps
   },
 }

@@ -11,6 +11,7 @@ Taskly is a full-stack task manager. Users can register, sign in, and manage the
 - Track overdue tasks, get in-app notifications, and use dark mode.
 - Review progress reports, task calendars, and priority/status charts.
 - Generate 3 to 5 actionable task suggestions for a goal using Gemini or Groq.
+- Use **AI Task Breakdown** (Groq or Gemini) to turn a task into actionable steps, with optional clarifying questions, PDF/text upload, and voice input.
 - Keep each user's tasks scoped to their account.
 - Admin dashboard for workspace users, tasks, and statistics.
 
