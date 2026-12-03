@@ -3,8 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app import models  # imports User and Task so their tables get created
-from app.routes import auth, tasks, admin, ai, progress_checker
-from app.routes import auth, tasks, admin, ai, goal_planner
+from app.routes import auth, tasks, admin, ai, progress_checker, goal_planner
 
 Base.metadata.create_all(bind=engine)
 

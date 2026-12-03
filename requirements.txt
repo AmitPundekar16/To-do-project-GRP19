@@ -11,3 +11,4 @@ cryptography
 python-dotenv
 google-genai
 openai
+pypdf
