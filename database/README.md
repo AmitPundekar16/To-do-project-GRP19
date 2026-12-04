@@ -103,3 +103,22 @@ All 3 demo accounts use the password: `Password123!`
 - Do **not** commit `.env` to GitHub (it contains your MySQL password).
 - Do **not** commit `backend/todo.db` if it still exists locally (old SQLite file, no longer used).
 - If you need to reset the database, run `schema.sql` again after dropping the tables.
+
+## time_sessions table (Focus Timer)
+
+Stores each finished focus or break session.
+
+| Column | Type | Notes |
+|---|---|---|
+| id | INT, PK, auto increment | |
+| task_id | INT, FK to tasks.id | ON DELETE CASCADE |
+| user_id | INT, FK to users.id | ON DELETE CASCADE |
+| session_type | ENUM('focus','break') | |
+| started_at | DATETIME | | must be >= started_at |
+| ended_at | DATETIME | must be >= started_at |
+| duration_seconds | INT | must be > 0 |
+
+Create it by running `database/time_sessions.sql`.
+
+Total focus time per task:
+`SELECT task_id, SUM(duration_seconds) FROM time_sessions WHERE session_type = 'focus' GROUP BY task_id;`
