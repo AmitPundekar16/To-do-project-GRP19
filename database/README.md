@@ -114,7 +114,7 @@ Stores each finished focus or break session.
 | task_id | INT, FK to tasks.id | ON DELETE CASCADE |
 | user_id | INT, FK to users.id | ON DELETE CASCADE |
 | session_type | ENUM('focus','break') | |
-| started_at | DATETIME | | must be >= started_at |
+| started_at | DATETIME | | 
 | ended_at | DATETIME | must be >= started_at |
 | duration_seconds | INT | must be > 0 |
 
