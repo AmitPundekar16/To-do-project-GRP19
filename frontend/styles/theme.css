@@ -1,39 +1,39 @@
 :root {
-  /* Taskly Pastel Palette */
-  --primary: #725897;
-  --primary-dark: #5f497d;
-  --primary-light: #eee7f5;
+  /* Taskly Warm UI/UX Palette */
+  --primary: #C76D4A;
+  --primary-dark: #A95236;
+  --primary-light: #FBE9DD;
 
-  --background: #faf5f2;
-  --surface: #ffffff;
-  --surface-soft: #fffaf8;
+  --background: #FAF0E4;
+  --surface: #FFFCF8;
+  --surface-soft: #FFF8EF;
 
-  --text: #462d25;
-  --muted: #806f69;
+  --text: #4B382E;
+  --muted: #987D6A;
 
-  --border: #eadedb;
+  --border: #E8D3BF;
 
-  --rose: #eee0e2;
-  --rose-dark: #ccb4b3;
+  --rose: #F4DFCF;
+  --rose-dark: #C38A56;
 
-  --peach: #e29a61;
-  --terracotta: #a15329;
-  --tan: #b88f6a;
+  --peach: #F4DFCF;
+  --terracotta: #C76D4A;
+  --tan: #C38A56;
 
-  --success: #5e9b7a;
-  --success-soft: #e8f3ed;
+  --success: #7A8B58;
+  --success-soft: #EDF1E5;
 
-  --warning: #d99a52;
-  --warning-soft: #fff1df;
+  --warning: #C38A56;
+  --warning-soft: #FFF1DF;
 
-  --danger: #c96d6d;
-  --danger-soft: #fbeaea;
+  --danger: #B85C45;
+  --danger-soft: #FBE9DD;
 
-  --lavender-soft: #f0ebf7;
+  --lavender-soft: #FBE9DD;
 
-  --shadow-sm: 0 4px 14px rgba(70, 45, 37, 0.06);
-  --shadow-md: 0 12px 30px rgba(70, 45, 37, 0.09);
-  --shadow-lg: 0 20px 50px rgba(70, 45, 37, 0.13);
+  --shadow-sm: 0 4px 14px rgba(75, 56, 46, 0.06);
+  --shadow-md: 0 12px 30px rgba(75, 56, 46, 0.09);
+  --shadow-lg: 0 20px 50px rgba(75, 56, 46, 0.13);
 
   --radius-sm: 10px;
   --radius-md: 16px;
