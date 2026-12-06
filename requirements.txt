@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+passlib[bcrypt]
+bcrypt==4.0.1
+python-jose[cryptography]
+python-multipart
+pydantic[email]
+pymysql
+cryptography
+python-dotenv
+google-genai
+openai
+pypdf

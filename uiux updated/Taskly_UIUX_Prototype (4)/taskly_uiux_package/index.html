@@ -1,0 +1,569 @@
+﻿
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskly - Organize Your Day</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="frontend/styles/theme.css">
+  <link rel="stylesheet" href="frontend/styles/app.css">
+  <link rel="stylesheet" href="warm-theme.css">
+</head>
+
+<body>
+<div class="app-shell logged-out">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="#login" data-screen="login">
+      <span class="brand-icon">✓</span>
+      <span>Taskly<span class="brand-dot">.</span></span>
+    </a>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <button class="nav-item active" data-screen="dashboard">
+      <span>Dashboard</span>
+    </button>
+
+    <button class="nav-item" data-screen="tasks">
+      <span>My Tasks</span>
+    </button>
+
+    <button class="nav-item" data-screen="add">
+      <span>+ Add Task</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">U</div>
+        <div>
+          <b>UI Preview</b>
+          <small>Design prototype</small>
+        </div>
+      </div>
+
+      <button class="nav-item" data-screen="login">
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <!-- LOGIN PAGE: FIRST SCREEN -->
+    <section class="screen login-screen active-screen" id="login">
+
+      <div class="hero-image">
+        <img
+          src="frontend/assets/monkey-login-original.png"
+          alt="Taskly monkey illustration"
+        >
+
+        <!-- Taskly branding -->
+        <a class="sticker-logo" href="#login" data-screen="login">
+          <span class="logo-check">✓</span>
+          <span>
+            Taskly<span class="brand-dot">.</span>
+            <small>Make every day count</small>
+          </span>
+        </a>
+
+        <!-- Sign In / Sign Up buttons -->
+        <div class="floating-auth">
+          <button class="sticker-button sign-in" id="signin">
+            Sign In
+          </button>
+
+          <button class="sticker-button sign-up" id="signup">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Hero text -->
+        <div class="login-overlay-card">
+          <span class="eyebrow">A LITTLE MORE ORGANIZED</span>
+
+          <h1>
+            Small steps.<br>
+            Big achievements.
+          </h1>
+
+          <p>
+            Bring your daily tasks together and make progress
+            one day at a time.
+          </p>
+        </div>
+      </div>
+
+      <!-- LOGIN / SIGNUP POPUP -->
+      <div class="auth-panel" id="auth-panel">
+        <div class="auth-box">
+
+          <button
+            class="close-auth"
+            id="close-auth"
+            aria-label="Close"
+            type="button"
+          >×</button>
+
+          <div class="auth-brand">
+            <span class="brand-icon">✓</span>
+            Taskly<span class="brand-dot">.</span>
+          </div>
+
+          <h2 id="auth-title">Welcome back</h2>
+
+          <p id="auth-subtitle">
+            Sign in to keep your day moving.
+          </p>
+
+          <form id="auth-form">
+
+            <label>
+              Email address
+              <input
+                type="email"
+                placeholder="you@example.com"
+                required
+              >
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                placeholder="Enter password"
+                required
+              >
+            </label>
+
+            <button
+              class="primary-btn"
+              type="submit"
+              id="auth-submit"
+            >
+              Sign In
+            </button>
+
+          </form>
+
+          <div class="auth-switch" id="auth-switch">
+            New to Taskly?
+            <button id="switch-auth" type="button">
+              Create an account
+            </button>
+          </div>
+
+          <p class="demo-note">
+            UI-only preview. Authentication is not connected.
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section class="screen dashboard-screen" id="dashboard">
+
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">YOUR PRODUCTIVITY SPACE</span>
+          <h1>Good day!</h1>
+          <p>Here's a little overview of your day.</p>
+        </div>
+
+        <button class="primary-btn" data-screen="add">
+          + Add new task
+        </button>
+      </header>
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <article class="stat-card total">
+          <span class="stat-icon">📋</span>
+          <p>Total tasks</p>
+          <strong>12</strong>
+          <small>Across your workspace</small>
+        </article>
+
+        <article class="stat-card pending">
+          <span class="stat-icon">⏳</span>
+          <p>Pending</p>
+          <strong>5</strong>
+          <small>Keep it moving</small>
+        </article>
+
+        <article class="stat-card done">
+          <span class="stat-icon">✓</span>
+          <p>Completed</p>
+          <strong>7</strong>
+          <small>Great progress!</small>
+        </article>
+
+        <article class="stat-card today">
+          <span class="stat-icon">📅</span>
+          <p>Due today</p>
+          <strong>3</strong>
+          <small>Stay focused</small>
+        </article>
+
+      </div>
+
+      <!-- DASHBOARD CONTENT -->
+      <div class="dashboard-content">
+
+        <!-- WEEKLY PROGRESS -->
+        <article class="panel progress-panel">
+
+          <div class="panel-heading">
+            <h2>Weekly progress</h2>
+            <span class="badge green">This week</span>
+          </div>
+
+          <div class="progress-ring">
+            <div>
+              <strong>68%</strong>
+              <span>completed</span>
+            </div>
+          </div>
+
+          <p class="center-muted">
+            You're making lovely progress. Keep it up!
+          </p>
+
+        </article>
+
+        <!-- TODAY'S FOCUS -->
+        <article class="panel today-panel">
+
+          <div class="panel-heading">
+            <h2>Today's focus</h2>
+            <button class="text-btn" data-screen="tasks">
+              View all
+            </button>
+          </div>
+
+          <div class="task-mini">
+            <span class="task-check checked">✓</span>
+
+            <div>
+              <b>Review project notes</b>
+              <small>Completed</small>
+            </div>
+
+            <span class="priority low">Low</span>
+          </div>
+
+          <div class="task-mini">
+            <span class="task-check"></span>
+
+            <div>
+              <b>Prepare presentation</b>
+              <small>Today · 3:00 PM</small>
+            </div>
+
+            <span class="priority high">High</span>
+          </div>
+
+          <div class="task-mini">
+            <span class="task-check"></span>
+
+            <div>
+              <b>Go for a walk</b>
+              <small>Today · 5:30 PM</small>
+            </div>
+
+            <span class="priority medium">Medium</span>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ADD TASK PAGE -->
+    <section class="screen add-screen" id="add">
+
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">MAKE IT HAPPEN</span>
+          <h1>Add a task</h1>
+          <p>Capture it now, tackle it later.</p>
+        </div>
+      </header>
+
+      <article class="panel form-panel">
+
+        <form id="task-form">
+
+          <label>
+            Task title
+            <input
+              placeholder="What needs to get done?"
+              required
+            >
+          </label>
+
+          <label>
+            Description
+            <textarea
+              rows="4"
+              placeholder="Add a few details (optional)"
+            ></textarea>
+          </label>
+
+          <div class="form-row">
+
+            <label>
+              Due date
+              <input type="date">
+            </label>
+
+            <label>
+              Priority
+              <select>
+                <option>Medium</option>
+                <option>Low</option>
+                <option>High</option>
+              </select>
+            </label>
+
+          </div>
+
+          <label>
+            Status
+            <select>
+              <option>Pending</option>
+              <option>In progress</option>
+              <option>Completed</option>
+            </select>
+          </label>
+
+          <div class="form-actions">
+
+            <button
+              class="secondary-btn"
+              type="button"
+              data-screen="tasks"
+            >
+              Cancel
+            </button>
+
+            <button class="primary-btn" type="submit">
+              Save task
+            </button>
+
+          </div>
+
+        </form>
+
+      </article>
+    </section>
+
+
+    <!-- TASK LIST PAGE -->
+    <section class="screen tasks-screen" id="tasks">
+
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">YOUR TASKS</span>
+          <h1>Task list</h1>
+          <p>Everything you need to do, in one place.</p>
+        </div>
+
+        <button class="primary-btn" data-screen="add">
+          + Add task
+        </button>
+      </header>
+
+      <article class="panel task-list-panel">
+
+        <!-- SEARCH / FILTER / SORT -->
+        <div class="task-tools">
+
+          <input
+            id="search"
+            placeholder="Search tasks..."
+          >
+
+          <select id="filter">
+            <option value="all">All tasks</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <select id="sort">
+            <option value="default">Sort: Default</option>
+            <option value="priority">Sort: Priority</option>
+            <option value="title">Sort: Name</option>
+          </select>
+
+        </div>
+
+        <!-- TABLE HEADER -->
+        <div class="list-head">
+          <span>Task</span>
+          <span>Due date</span>
+          <span>Priority</span>
+          <span>Status</span>
+          <span>Actions</span>
+        </div>
+
+        <!-- TASK ROWS -->
+        <div id="task-rows">
+
+          <!-- TASK 1 -->
+          <div
+            class="task-row"
+            data-status="pending"
+            data-priority="high"
+          >
+
+            <div class="task-name">
+              <button
+                class="task-check"
+                aria-label="Mark complete"
+                type="button"
+              ></button>
+
+              <div>
+                <b>Prepare presentation</b>
+                <small>Slides for team meeting</small>
+              </div>
+            </div>
+
+            <span>Today</span>
+
+            <span class="priority high">High</span>
+
+            <span class="status pending-status">Pending</span>
+
+            <span class="row-actions">
+              <button type="button" title="Edit">✎</button>
+              <button type="button" title="Delete">×</button>
+            </span>
+
+          </div>
+
+
+          <!-- TASK 2 -->
+          <div
+            class="task-row"
+            data-status="pending"
+            data-priority="medium"
+          >
+
+            <div class="task-name">
+              <button
+                class="task-check"
+                aria-label="Mark complete"
+                type="button"
+              ></button>
+
+              <div>
+                <b>Buy groceries</b>
+                <small>Milk, fruit, and vegetables</small>
+              </div>
+            </div>
+
+            <span>Tomorrow</span>
+
+            <span class="priority medium">Medium</span>
+
+            <span class="status pending-status">Pending</span>
+
+            <span class="row-actions">
+              <button type="button" title="Edit">✎</button>
+              <button type="button" title="Delete">×</button>
+            </span>
+
+          </div>
+
+
+          <!-- TASK 3 -->
+          <div
+            class="task-row"
+            data-status="completed"
+            data-priority="low"
+          >
+
+            <div class="task-name">
+              <button
+                class="task-check checked"
+                aria-label="Completed"
+                type="button"
+              >✓</button>
+
+              <div>
+                <b class="completed-text">Review project notes</b>
+                <small>Notes from yesterday</small>
+              </div>
+            </div>
+
+            <span>Nov 26</span>
+
+            <span class="priority low">Low</span>
+
+            <span class="status completed-status">Completed</span>
+
+            <span class="row-actions">
+              <button type="button" title="Edit">✎</button>
+              <button type="button" title="Delete">×</button>
+            </span>
+
+          </div>
+
+
+          <!-- TASK 4 -->
+          <div
+            class="task-row"
+            data-status="pending"
+            data-priority="low"
+          >
+
+            <div class="task-name">
+              <button
+                class="task-check"
+                aria-label="Mark complete"
+                type="button"
+              ></button>
+
+              <div>
+                <b>Go for a walk</b>
+                <small>Take a refreshing break</small>
+              </div>
+            </div>
+
+            <span>Today</span>
+
+            <span class="priority low">Low</span>
+
+            <span class="status pending-status">Pending</span>
+
+            <span class="row-actions">
+              <button type="button" title="Edit">✎</button>
+              <button type="button" title="Delete">×</button>
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<!-- JavaScript -->
+<script src="frontend/app.js"></script>
+
+</body>
+</html>
