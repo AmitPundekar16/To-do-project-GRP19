@@ -3,6 +3,7 @@ import {
   CalendarDays,
   BarChart3,
   ClipboardList,
+  Layers,
   LayoutDashboard,
   ListTodo,
   LogOut,
@@ -147,6 +148,13 @@ export default function Sidebar({
           AI Daily Planner
         </button>
 
+        <button
+          className={`nav-item ${page === 'breakdown' ? 'active' : ''}`}
+          onClick={() => { onNavigate('breakdown'); onClose() }}
+        >
+          <Layers size={19} />
+          AI Breakdown
+        </button>
         <button
           className={`nav-item ${page === 'progress-checker' ? 'active' : ''}`}
           onClick={() => navigate('progress-checker')}

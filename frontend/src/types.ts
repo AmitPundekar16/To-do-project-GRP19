@@ -11,6 +11,7 @@ export type AppPage =
   | 'calendar'
   | 'assistant'
   | 'daily-planner'
+  | 'breakdown'
   | 'progress-checker'
   | 'admin-dashboard'
   | 'admin-users'

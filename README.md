@@ -11,6 +11,8 @@ Taskly is a full-stack task manager. Users can register, sign in, and manage the
 - Track overdue tasks, get in-app notifications, and use dark mode.
 - Review progress reports, task calendars, and priority/status charts.
 - Generate 3 to 5 actionable task suggestions for a goal using Gemini or Groq.
+- Use **AI Task Breakdown** (Groq or Gemini) to turn a task into actionable steps, with optional clarifying questions, PDF/text upload, and voice input.
+- Retrieve total focus/break time per task and generate daily/weekly time reports (`GET /api/tasks/time-summary`, `GET /api/tasks/{task_id}/time-summary`, `GET /api/reports/time?range=daily|weekly`).
 - Keep each user's tasks scoped to their account.
 - Admin dashboard for workspace users, tasks, and statistics.
 
@@ -220,3 +222,11 @@ Start both servers using the [local setup instructions](#local-setup-on-windows)
 - Select **Both (compare)** to send the exact same input to both APIs simultaneously.
 - Each report card shows the actual response time measured on the server.
 - Evaluate **accuracy** (does the report match what you wrote?) and **clarity** (is it well organised?) yourself — the app does not auto-score.
+
+## Focus Timer Time Reports API
+
+Backend endpoints integrated with the `time_sessions` MySQL table:
+
+- `GET /api/tasks/time-summary` — Total focus/break time and session counts across all tasks for the authenticated user.
+- `GET /api/tasks/{task_id}/time-summary` — Total focus/break time and session count for a specific owned task.
+- `GET /api/reports/time?range=daily` or `weekly` *(optional `target_date=YYYY-MM-DD`)* — Grouped daily or 7-day weekly time reports per task.

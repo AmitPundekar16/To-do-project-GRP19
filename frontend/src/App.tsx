@@ -8,6 +8,7 @@ import ReportsPage from './pages/ReportsPage'
 import CalendarPage from './pages/CalendarPage'
 import AiAssistantPage from './pages/AiAssistantPage'
 import DailyPlannerPage from './pages/DailyPlannerPage'
+import AiBreakdown from './pages/AiBreakdown'
 import ProgressCheckerPage from './pages/ProgressCheckerPage'
 import FocusTimerPage from './pages/FocusTimerPage'
 
@@ -295,6 +296,24 @@ function App() {
           />
         ) : page === 'assistant' ? (
           <AiAssistantPage onNotify={setNotification} />
+        ) : page === 'breakdown' ? (
+          <AiBreakdown
+            tasks={tasks}
+            onSaveAsTask={async (title, description, dueDate) => {
+              const created = await api.createTask({
+                title,
+                description,
+                dueDate,
+                priority: 'Medium',
+                status: 'Pending',
+              })
+              setTasks(prev => [created, ...prev])
+            }}
+            onUpdateTask={async (task, description) => {
+              const updated = await api.updateTask(task.id, { ...task, description })
+              setTasks(prev => prev.map(t => t.id === updated.id ? updated : t))
+            }}
+          />
         ) : page === 'progress-checker' ? (
           <ProgressCheckerPage
             tasks={tasks}
