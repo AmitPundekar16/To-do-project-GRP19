@@ -1922,3 +1922,409 @@ button{cursor:pointer}
     border-radius: 22px;
   }
 }
+
+
+/* =========================================================
+   FOCUS TIMER PAGE
+   ========================================================= */
+
+.focus-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.focus-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.focus-timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.focus-mode-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--rose);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.focus-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.focus-mode-btn:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.focus-mode-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.focus-ring-wrap {
+  margin: 4px 0 24px;
+}
+
+.focus-ring {
+  width: 246px;
+  height: 246px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  transition: background 0.25s ease;
+}
+
+.focus-ring-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+}
+
+.focus-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.focus-status-pill.running {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.focus-clock {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-clock-sub {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 170px;
+}
+
+.focus-task-picker {
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.focus-task-picker label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--muted);
+}
+
+.focus-task-picker select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.focus-task-picker select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(199, 109, 74, 0.12);
+}
+
+.theme-dark .focus-task-picker select {
+  background: var(--surface-soft);
+}
+
+.focus-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.focus-control-main {
+  min-width: 148px;
+  min-height: 48px;
+}
+
+.focus-control-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 12px 20px;
+}
+
+.focus-control-reset:disabled,
+.focus-control-main:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.focus-task-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.focus-task-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.focus-task-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.focus-task-summary-title {
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focus-task-summary-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.focus-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.focus-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.focus-history-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.focus-history-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.focus-mode-pill {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.focus-mode-pill.focus {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.focus-mode-pill.break {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.focus-history-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focus-history-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.focus-history-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.focus-state-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+  background: var(--rose);
+  color: var(--text);
+}
+
+.focus-state-badge.completed {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.focus-state-badge.paused {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.focus-state-badge.running {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+@media (max-width: 980px) {
+  .focus-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .focus-ring {
+    width: 214px;
+    height: 214px;
+  }
+
+  .focus-clock {
+    font-size: 44px;
+  }
+
+  .focus-controls {
+    flex-direction: column;
+  }
+
+  .focus-control-main,
+  .focus-control-reset {
+    width: 100%;
+  }
+}
+
+/* REMOVE WELCOME TEXT CARD COMPLETELY */
+
+.taskly-welcome-card {
+  position: absolute !important;
+  left: clamp(24px, 6vw, 84px) !important;
+  right: auto !important;
+  bottom: clamp(36px, 9vh, 100px) !important;
+  z-index: 3 !important;
+  width: min(540px, calc(100% - 48px)) !important;
+  max-width: 540px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.taskly-welcome-eyebrow {
+  color: #FFF8EF;
+  background: transparent !important;
+  text-shadow: 0 2px 12px rgba(35, 23, 16, .55);
+}
+
+.taskly-welcome-card h1 {
+  color: #FFFFFF;
+  background: transparent !important;
+  text-shadow: 0 3px 18px rgba(35, 23, 16, .55);
+  font-size: clamp(34px, 4.6vw, 58px);
+}
+
+.taskly-welcome-card p {
+  color: #FFF8EF;
+  background: transparent !important;
+  text-shadow: 0 2px 12px rgba(35, 23, 16, .6);
+}
+
+.taskly-welcome-card::before,
+.taskly-welcome-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (max-width: 700px) {
+  .taskly-welcome-card {
+    left: 22px !important;
+    right: 22px !important;
+    bottom: 30px !important;
+    width: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .taskly-welcome-card h1 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+}
+

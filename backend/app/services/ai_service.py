@@ -1,14 +1,14 @@
+
 import json
 import os
 import time
+
 from dotenv import load_dotenv
 from google import genai
-from openai import OpenAI
 
 load_dotenv()
 
-GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.8-flash"]
-GROQ_MODEL = "openai/gpt-oss-20b"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 
 def build_prompt(goal: str, hours_per_day: float) -> str:
@@ -23,42 +23,37 @@ Reply with ONLY valid JSON, no extra text, in exactly this shape:
 def parse_json(text: str) -> dict:
     text = text.strip()
     if text.startswith("```"):
-        text = text.split("```")[1]
+        text = text.split("```", 2)[1]
         if text.startswith("json"):
             text = text[4:]
-    return json.loads(text)
+    return json.loads(text.strip())
 
 
 def ask_gemini(prompt: str):
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-    last_error = None
-    for model in GEMINI_MODELS:
-        try:
-            start = time.time()
-            r = client.models.generate_content(
-                model=model, contents=prompt,
-                config={"response_mime_type": "application/json"})
-            return r.text, model, time.time() - start
-        except Exception as e:
-            last_error = e
-    raise last_error
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing from backend/.env")
 
-
-def ask_groq(prompt: str):
-    client = OpenAI(api_key=os.getenv("GROQ_API_KEY"),
-                    base_url="https://api.groq.com/openai/v1")
+    client = genai.Client(api_key=api_key)
     start = time.time()
-    r = client.chat.completions.create(
-        model=GROQ_MODEL, messages=[{"role": "user", "content": prompt}])
-    return r.choices[0].message.content, GROQ_MODEL, time.time() - start
+
+    response = client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=prompt,
+        config={"response_mime_type": "application/json"}
+    )
+
+    return response.text, GEMINI_MODEL, time.time() - start
 
 
 def generate_plan(goal: str, hours_per_day: float, provider: str = "gemini") -> dict:
-    prompt = build_prompt(goal, hours_per_day)
-    ask = ask_groq if provider == "groq" else ask_gemini
-    text, model, seconds = ask(prompt)
+    text, model, seconds = ask_gemini(
+        build_prompt(goal, hours_per_day)
+    )
+
     plan = parse_json(text)
-    plan["provider"] = "Groq" if provider == "groq" else "Gemini"
+    plan["provider"] = "Gemini"
     plan["model"] = model
     plan["seconds"] = round(seconds, 2)
+
     return plan

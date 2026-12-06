@@ -135,6 +135,45 @@ export type TaskProgressDetails = {
   milestone_stats: MilestoneStats
 }
 
+export type FocusMode = 'focus' | 'break'
+export type FocusSessionStatus = 'running' | 'paused' | 'completed' | 'reset'
+
+export type FocusSession = {
+  id: number
+  user_id: number
+  task_id: number | null
+  task_title: string | null
+  mode: FocusMode
+  duration_seconds: number
+  elapsed_seconds: number
+  status: FocusSessionStatus
+  started_at: string
+  completed_at: string | null
+  created_at: string
+}
+
+export type FocusTaskSummary = {
+  task_id: number
+  task_title: string
+  focus_seconds: number
+  sessions_count: number
+}
+
+export type FocusSummary = {
+  today_focus_seconds: number
+  today_break_seconds: number
+  today_sessions_count: number
+  week_focus_seconds: number
+  week_break_seconds: number
+  week_sessions_count: number
+  total_focus_seconds: number
+  total_break_seconds: number
+  total_sessions_count: number
+  completed_focus_sessions: number
+  completed_break_sessions: number
+  by_task: FocusTaskSummary[]
+}
+
 const priorities: Record<ApiTask['priority'], Priority> = {
   low: 'Low',
   medium: 'Medium',
@@ -318,5 +357,39 @@ export const api = {
 
   deleteMilestone: async (milestoneId: number) => {
     await send(`/progress-checker/milestones/${milestoneId}`, { method: 'DELETE' })
+  },
+
+  createFocusSession: (input: {
+    mode: FocusMode
+    task_id?: number | null
+    duration_seconds: number
+    elapsed_seconds?: number
+    status?: FocusSessionStatus
+  }) =>
+    request<FocusSession>('/focus/sessions', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  updateFocusSession: (
+    sessionId: number,
+    input: {
+      elapsed_seconds?: number
+      status?: FocusSessionStatus
+      task_id?: number | null
+    },
+  ) =>
+    request<FocusSession>(`/focus/sessions/${sessionId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(input),
+    }),
+
+  getFocusSessions: (limit = 20) =>
+    request<FocusSession[]>(`/focus/sessions?limit=${limit}`),
+
+  getFocusSummary: () => request<FocusSummary>('/focus/summary'),
+
+  deleteFocusSession: async (sessionId: number) => {
+    await send(`/focus/sessions/${sessionId}`, { method: 'DELETE' })
   },
 }

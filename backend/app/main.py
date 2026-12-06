@@ -2,19 +2,31 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
-from app import models  # imports User and Task so their tables get created
-from app.routes import auth, tasks, admin, ai, progress_checker
-from app.routes import auth, tasks, admin, ai, goal_planner
+from app import models
 
+from app.routes import (
+    auth,
+    tasks,
+    admin,
+    ai,
+    progress_checker,
+    goal_planner,
+    focus,
+    daily_planner,
+)
+
+
+# Create database tables after importing all models.
 Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="To-Do App API",
-    description="Backend API with JWT Auth, Role Verification (User/Admin), and Task Management.",
-    version="1.0.0"
+    description="Backend API with JWT Auth, Role Verification (User/Admin), Task Management and AI Daily Planner.",
+    version="1.1.0",
 )
 
-# Allow requests from common frontend dev servers
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -30,22 +42,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register routes with /api prefix (for frontend REST APIs)
-app.include_router(auth.router, prefix="/api")
-app.include_router(tasks.router, prefix="/api")
-app.include_router(admin.router, prefix="/api")
-app.include_router(ai.router, prefix="/api")
-app.include_router(progress_checker.router, prefix="/api")
-app.include_router(goal_planner.router, prefix="/api")
 
-# Also register without /api prefix for convenience and Swagger OAuth2 redirects
-app.include_router(auth.router)
-app.include_router(tasks.router)
-app.include_router(admin.router)
-app.include_router(ai.router)
-app.include_router(progress_checker.router)
-app.include_router(goal_planner.router)
+routers = [
+    auth.router,
+    tasks.router,
+    admin.router,
+    ai.router,
+    progress_checker.router,
+    goal_planner.router,
+    focus.router,
+    daily_planner.router,
+]
+
+for router in routers:
+    app.include_router(router, prefix="/api")
+
 
 @app.get("/")
 def root():
-    return {"message": "To-Do API is running", "docs": "/docs"}
+    return {
+        "message": "To-Do API is running",
+        "docs": "/docs",
+    }

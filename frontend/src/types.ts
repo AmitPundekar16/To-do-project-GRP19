@@ -1,12 +1,16 @@
+
 export type Priority = 'High' | 'Medium' | 'Low'
 export type TaskStatus = 'Pending' | 'Completed'
 export type UserRole = 'user' | 'admin'
+
 export type AppPage =
   | 'dashboard'
   | 'tasks'
+  | 'focus-timer'
   | 'reports'
   | 'calendar'
   | 'assistant'
+  | 'daily-planner'
   | 'progress-checker'
   | 'admin-dashboard'
   | 'admin-users'
