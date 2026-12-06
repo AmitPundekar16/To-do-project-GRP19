@@ -1,0 +1,471 @@
+.daily-planner-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 12px 8px 35px;
+  color: var(--text);
+}
+
+.daily-planner-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.daily-planner-heading-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--rose);
+}
+
+.daily-planner-heading h1 {
+  font-size: 25px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.daily-planner-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.daily-planner-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.88fr) minmax(420px, 1.12fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.daily-planner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.planner-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 23px;
+  box-shadow: 0 8px 28px rgba(69, 51, 41, 0.045);
+}
+
+.planner-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--primary);
+}
+
+.planner-section-title h2 {
+  color: var(--text);
+  font-size: 18px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.planner-muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 18px;
+}
+
+.planner-hours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+.planner-hours label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.planner-hours input,
+.planner-chat-input input,
+.planner-edit-fields input {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft, var(--background));
+  color: var(--text);
+  padding: 11px 12px;
+  font: inherit;
+  outline: none;
+}
+
+.planner-hours input:focus,
+.planner-chat-input input:focus,
+.planner-edit-fields input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(114, 89, 151, 0.11);
+}
+
+.planner-task-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.planner-primary-btn,
+.planner-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--primary);
+  color: white;
+  font-weight: 750;
+  padding: 12px 19px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-primary-btn:hover,
+.planner-save-btn:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.planner-primary-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.planner-privacy {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+.planner-chat-card {
+  padding-bottom: 20px;
+}
+
+.planner-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.planner-suggestions button {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted);
+  padding: 8px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.planner-suggestions button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.planner-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.planner-chat-input input {
+  flex: 1;
+  min-height: 45px;
+}
+
+.planner-chat-input button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.planner-chat-input button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.planner-chat-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.planner-result-card {
+  min-height: 490px;
+  padding: 27px;
+}
+
+.planner-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-eyebrow {
+  color: var(--primary);
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.planner-result-header h2 {
+  font-size: 22px;
+  margin: 7px 0 0;
+  color: var(--text);
+}
+
+.planner-result-header .planner-muted {
+  margin: 5px 0 0;
+}
+
+.planner-result-sparkle {
+  color: var(--primary);
+}
+
+.planner-empty {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.planner-empty-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--rose);
+  color: var(--primary);
+  margin-bottom: 13px;
+}
+
+.planner-empty p {
+  max-width: 290px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.planner-feedback {
+  margin-top: 15px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--rose);
+  color: var(--primary-dark, var(--primary));
+  font-size: 12px;
+}
+
+.planner-timeline {
+  padding: 22px 0 5px;
+}
+
+.planner-timeline-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 92px;
+}
+
+.planner-timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.planner-timeline-marker::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--border);
+}
+
+.planner-timeline-item:last-child .planner-timeline-marker::after {
+  display: none;
+}
+
+.planner-timeline-marker span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--rose);
+  z-index: 1;
+  margin-top: 3px;
+}
+
+.planner-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.planner-event-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.planner-event-row h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.planner-event-row p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.planner-edit-btn {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.planner-edit-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.planner-break-tag {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--success, #5e9b7a);
+  font-weight: 850;
+  margin-top: 5px;
+}
+
+.planner-edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+
+.planner-edit-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.planner-edit-fields input {
+  font-size: 12px;
+}
+
+.planner-edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.planner-edit-actions button,
+.planner-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 11px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.planner-edit-actions button:hover,
+.planner-add-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.planner-result-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 17px;
+  margin-top: 12px;
+}
+
+.planner-save-btn {
+  padding: 10px 15px;
+  font-size: 12px;
+}
+
+@media (max-width: 950px) {
+  .daily-planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-result-card {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 520px) {
+  .daily-planner-page {
+    padding: 8px 0 25px;
+  }
+
+  .planner-card {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .planner-result-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .planner-result-actions button {
+    justify-content: center;
+  }
+}

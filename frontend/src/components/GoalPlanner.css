@@ -15,9 +15,9 @@
 .goal-planner-form input {
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(120, 90, 180, 0.3);
-  background: transparent;
-  color: inherit;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 .goal-hours {
@@ -41,7 +41,8 @@
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(120, 90, 180, 0.08);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
 }
 .goal-milestone h3 {
   margin: 0 0 6px;

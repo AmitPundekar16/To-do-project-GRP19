@@ -142,3 +142,26 @@ CREATE TABLE IF NOT EXISTS task_milestones (
     CONSTRAINT fk_milestone_task FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
     CONSTRAINT fk_milestone_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+-- ---------------------------------------------------------------------------
+-- Table: focus_sessions
+-- Stores Pomodoro / Focus Timer sessions (25-min focus, 5-min break) and elapsed time.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS focus_sessions (
+    id                INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id           INT          NOT NULL,
+    task_id           INT          NULL,
+    mode              VARCHAR(20)  NOT NULL DEFAULT 'focus',
+    duration_seconds  INT          NOT NULL DEFAULT 1500,
+    elapsed_seconds   INT          NOT NULL DEFAULT 0,
+    status            VARCHAR(20)  NOT NULL DEFAULT 'running',
+    started_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at      DATETIME     NULL,
+    created_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_focus_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_focus_task FOREIGN KEY (task_id) REFERENCES tasks (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE INDEX ix_focus_sessions_user_id ON focus_sessions (user_id);
