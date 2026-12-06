@@ -391,6 +391,8 @@ export const api = {
 
   deleteFocusSession: async (sessionId: number) => {
     await send(`/focus/sessions/${sessionId}`, { method: 'DELETE' })
+  },
+
   async extractFileText(file: File): Promise<{ filename: string; text: string }> {
     const form = new FormData()
     form.append('file', file)
